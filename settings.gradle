@@ -53,7 +53,7 @@ if (isReproducibleBuild) {
 }
 
 develocity {
-    server = 'https://develocity.apache.org'
+    server = 'https://develocity-field.gradle.com'
     projectId = 'grails'
     buildScan {
         tag('grails')
