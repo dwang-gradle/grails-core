@@ -43,7 +43,7 @@ def isLocal = !isCI
 def isReproducibleBuild = System.getenv('SOURCE_DATE_EPOCH') != null
 
 develocity {
-    server = 'https://develocity.apache.org'
+    server = 'https://develocity-field.gradle.com'
     buildScan {
         tag('grails')
         tag('grails-forge')

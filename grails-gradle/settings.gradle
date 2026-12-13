@@ -46,7 +46,7 @@ if (isReproducibleBuild) {
 }
 
 develocity {
-	server = 'https://develocity.apache.org'
+	server = 'https://develocity-field.gradle.com'
 	buildScan {
 		tag('grails')
 		tag('grails-gradle-plugins')

@@ -39,7 +39,7 @@ def isReproducibleBuild = System.getenv('SOURCE_DATE_EPOCH') != null
 // Same shape as the root and end-to-end builds, so this leg of the suite shows up in Develocity
 // alongside them rather than being the one invocation with no scan.
 develocity {
-    server = 'https://develocity.apache.org'
+    server = 'https://develocity-field.gradle.com'
     buildScan {
         tag('grails')
         tag('grails-end-to-end')
