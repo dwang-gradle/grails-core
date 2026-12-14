@@ -107,6 +107,14 @@ tasks.named('groovydoc').configure {
     dependsOn tasks.named('compileGsonViews')
 }
 
+// SpotBugs analyses the same main source-set output, so spotbugsMain consumes those
+// compiled GSON view classes too and hits the identical undeclared-dependency error
+// when the Code Analysis build enables SpotBugs. spotbugsMain exists only once the
+// SpotBugs plugin is applied, so wire the dependency up defensively.
+tasks.matching { it.name == 'spotbugsMain' }.configureEach {
+    dependsOn tasks.named('compileGsonViews')
+}
+
 // This is a Grails plugin (library), not an application; the Spring Boot
 // `bootRun` / `bootTestRun` tasks are inapplicable. Disabled to mirror
 // `grails-data-mongodb/grails-plugin/build.gradle`.
